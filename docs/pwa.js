@@ -66,7 +66,7 @@
       if (hint) hint.textContent = '오프라인에서도 열리고, 주소창 없이 전체 화면으로 실행돼요.';
       if (btn) btn.classList.remove('is-hidden');
     } else {
-      if (title) title.textContent = '홈 화면에 앱으로 설치';
+      if (title) title.textContent = '앱처럼 설치해서 쓰기';
       if (hint) hint.textContent = '브라우저 메뉴 → "앱 설치" 또는 "홈 화면에 추가"로 앱처럼 쓸 수 있어요.';
       if (btn) btn.classList.add('is-hidden');
     }
