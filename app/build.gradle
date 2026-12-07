@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.dlsrks707.mbtitest'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.dlsrks707.mbtitest'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ''
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+            all {
+                // Robolectric 이 받는 android-all jar 경로 (오프라인 캐시를 우선 사용)
+                systemProperty 'robolectric.dependency.repo.id', 'maven-central-mirror'
+                systemProperty 'robolectric.dependency.repo.url', 'https://maven-central.storage-download.googleapis.com/maven2'
+                systemProperty 'java.io.tmpdir', System.getProperty('java.io.tmpdir', '/tmp')
+                systemProperty 'user.home', (System.getenv('HOME') ?: System.getProperty('user.home', '/tmp'))
+            }
+        }
+    }
+
+    lint {
+        // 치명적인 오류만 빌드를 막습니다. (성능/UX 경고는 기록만)
+        abortOnError true
+        warningsAsErrors false
+    }
+}
+
+dependencies {
+    // assets 의 페이지를 https://appassets.androidplatform.net 으로 안전하게 제공합니다.
+    // file:///android_asset 로드가 기기/WebView 버전에 따라 막히는 문제를 없앱니다.
+    implementation 'androidx.webkit:webkit:1.10.0'
+
+    // 액티비티가 실제로 예외 없이 뜨는지 JVM 에서 검증하는 테스트 (기기 없이 실행)
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}

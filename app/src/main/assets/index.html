@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#10132B" />
+<title>MBTI 정밀 테스트</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ================= 시작 화면 ================= -->
+  <section id="screen-start" class="screen screen-start is-active" aria-label="시작 화면">
+    <div class="start-glow" aria-hidden="true"></div>
+    <header class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">MBTI 정밀 테스트</span>
+      <span class="badge badge-version" id="version-badge">v1.0.0</span>
+    </header>
+
+    <div class="start-body">
+      <h1 class="start-title">
+        나는 어떤 방식으로<br />
+        <span class="accent">생각하고 움직이는가</span>
+      </h1>
+      <p class="start-desc">
+        56문항으로 4개 축과 8개 인지기능을 함께 봅니다.
+        축이 애매하게 걸리면 상황 판별 문항으로 한 번 더 확인해요.
+      </p>
+
+      <ul class="start-facts">
+        <li><strong>56</strong><span>핵심 문항</span></li>
+        <li><strong>8</strong><span>인지기능</span></li>
+        <li><strong>약 7분</strong><span>소요 시간</span></li>
+      </ul>
+
+      <div class="start-actions">
+        <button type="button" id="btn-resume" class="btn btn-secondary is-hidden">이어하기 <span id="resume-meta" class="btn-sub"></span></button>
+        <button type="button" id="btn-start" class="btn btn-primary">테스트 시작</button>
+        <button type="button" id="btn-last" class="btn btn-ghost is-hidden">이전 결과 보기 <span id="last-meta" class="btn-sub"></span></button>
+      </div>
+    </div>
+
+    <footer class="start-foot">
+      <p>결과는 이 기기에만 저장됩니다. 서버로 보내지 않아요.</p>
+    </footer>
+  </section>
+
+  <!-- ================= 문항 화면 ================= -->
+  <section id="screen-quiz" class="screen screen-quiz" aria-label="문항 화면">
+    <header class="quiz-head">
+      <button type="button" id="btn-quit" class="icon-btn" aria-label="시작 화면으로">✕</button>
+      <div class="progress">
+        <div class="progress-meta">
+          <span id="progress-phase" class="phase-chip">핵심 문항</span>
+          <span id="progress-count" class="progress-count">1 / 56</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="tie-banner" class="tie-banner is-hidden">
+      <span class="tie-dot"></span>
+      <span id="tie-banner-text">경계선 정밀 판별 문항</span>
+    </div>
+
+    <main class="quiz-body">
+      <p id="question-axis" class="question-axis">에너지 방향</p>
+      <h2 id="question-text" class="question-text">문항을 불러오는 중입니다.</h2>
+
+      <div id="scale" class="scale" role="radiogroup" aria-label="응답 선택">
+        <!-- 5개 버튼을 스크립트로 채웁니다 -->
+      </div>
+    </main>
+
+    <footer class="quiz-foot">
+      <button type="button" id="btn-prev" class="btn btn-ghost btn-small">← 이전 문항</button>
+      <span id="saved-hint" class="saved-hint">자동 저장됨</span>
+    </footer>
+  </section>
+
+  <!-- ================= 판별 문항 화면 ================= -->
+  <section id="screen-tie" class="screen screen-quiz screen-tie" aria-label="판별 문항 화면">
+    <header class="quiz-head">
+      <button type="button" id="btn-tie-quit" class="icon-btn" aria-label="시작 화면으로">✕</button>
+      <div class="progress">
+        <div class="progress-meta">
+          <span class="phase-chip phase-chip-tie">정밀 판별</span>
+          <span id="tie-count" class="progress-count">1 / 3</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="tie-progress-bar" class="progress-bar progress-bar-tie"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="quiz-body">
+      <p id="tie-axis" class="question-axis">경계선 축 확인</p>
+      <p id="tie-situation" class="tie-situation">상황을 불러오는 중입니다.</p>
+      <div id="tie-options" class="tie-options">
+        <!-- A / B 선택지를 스크립트로 채웁니다 -->
+      </div>
+    </main>
+
+    <footer class="quiz-foot">
+      <button type="button" id="btn-tie-prev" class="btn btn-ghost btn-small">← 이전</button>
+      <span id="tie-hint" class="saved-hint">둘 중 더 가까운 쪽을 골라 주세요</span>
+    </footer>
+  </section>
+
+  <!-- ================= 결과 화면 ================= -->
+  <section id="screen-result" class="screen screen-result" aria-label="결과 화면">
+    <header class="result-head">
+      <button type="button" id="btn-result-home" class="icon-btn" aria-label="시작 화면으로">✕</button>
+      <span class="result-head-title">정밀 진단 결과</span>
+      <button type="button" id="btn-share-top" class="icon-btn" aria-label="결과 공유">↗</button>
+    </header>
+
+    <div id="result-body" class="result-body">
+      <!-- 결과를 스크립트로 채웁니다 -->
+    </div>
+
+    <footer class="result-foot">
+      <button type="button" id="btn-share" class="btn btn-secondary">결과 복사 · 공유</button>
+      <button type="button" id="btn-restart" class="btn btn-primary">다시 테스트하기</button>
+    </footer>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="mbti-data.js"></script>
+<script src="mbti-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

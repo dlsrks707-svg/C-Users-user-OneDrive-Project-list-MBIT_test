@@ -1,0 +1,14 @@
+{
+  "name": "mbti-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MBTI 정밀 테스트 - 안드로이드 앱(WebView) + 순수 JS 채점 엔진",
+  "scripts": {
+    "test": "node tests/engine.test.js && node tests/ui.test.js",
+    "test:engine": "node tests/engine.test.js",
+    "test:ui": "node tests/ui.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}
