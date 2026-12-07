@@ -22,7 +22,11 @@ if (!JSDOM) {
   process.exit(2);
 }
 
-var ASSETS = path.join(__dirname, '..', 'app', 'src', 'main', 'assets');
+// 기본은 안드로이드 앱 에셋. MBTI_ASSETS=docs 처럼 다른 사본을 지정해 같은 테스트를 돌릴 수 있다.
+var ASSETS = process.env.MBTI_ASSETS
+  ? path.resolve(__dirname, '..', process.env.MBTI_ASSETS)
+  : path.join(__dirname, '..', 'app', 'src', 'main', 'assets');
+console.log('asset dir: ' + ASSETS);
 var HTML = fs.readFileSync(path.join(ASSETS, 'index.html'), 'utf8');
 var DATA_SRC = fs.readFileSync(path.join(ASSETS, 'mbti-data.js'), 'utf8');
 var ENGINE_SRC = fs.readFileSync(path.join(ASSETS, 'mbti-engine.js'), 'utf8');

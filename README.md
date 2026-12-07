@@ -1,14 +1,27 @@
-# MBTI 정밀 테스트 (Android)
+# MBTI 정밀 테스트 (Android 앱 + 웹 PWA)
 
-56문항으로 4개 축(E/I · S/N · T/F · J/P)과 8개 인지기능을 함께 진단하는 안드로이드 앱입니다.
+56문항으로 4개 축(E/I · S/N · T/F · J/P)과 8개 인지기능을 함께 진단합니다.
 축이 애매하게 걸리면(45~55%) 상황 판별 문항으로 한 번 더 확인합니다.
+같은 앱을 **안드로이드 APK**와 **브라우저에서 설치하는 PWA(웹)** 두 가지로 쓸 수 있습니다.
 
-- **버전**: v1.0.0 (versionCode 1, versionName 1.0.0)
+- **버전**: v1.0.0 / v1.0.0 PWA (versionCode 1)
 - **패키지**: `com.dlsrks707.mbtitest`
 - **APK**: [`apk/mbti-test.apk`](apk/mbti-test.apk) · [릴리스 v1.0.0](https://github.com/dlsrks707-svg/C-Users-user-OneDrive-Project-list-MBIT_test/releases/tag/v1.0.0)
-- **지원**: Android 7.0(API 24) ~ Android 14(API 34) / targetSdk 34
+- **PWA(웹)**: <https://dlsrks707-svg.github.io/C-Users-user-OneDrive-Project-list-MBIT_test/>
+- **지원**: Android 7.0(API 24) ~ Android 14(API 34) / targetSdk 34 · Chrome·Safari 등 최신 모바일 브라우저
 
-## 설치
+## 설치 — 웹(PWA)
+
+1. 안드로이드 크롬에서 위 **PWA(웹)** 주소를 엽니다.
+2. 시작 화면 아래의 **"홈 화면에 앱으로 설치"** 카드에서 **설치**를 누릅니다.
+   (카드가 안 보이면 크롬 오른쪽 위 ⋮ 메뉴 → **앱 설치** / **홈 화면에 추가**)
+3. 홈 화면의 `MBTI 테스트` 아이콘으로 열면 주소창 없이 전체 화면으로 실행되고, 인터넷이 없어도 열립니다.
+
+- 첫 방문 때 Service Worker 가 앱 전체(HTML·CSS·JS·아이콘)를 캐시해 두므로 이후에는 오프라인에서도 동작합니다.
+- 응답·결과는 APK 와 마찬가지로 `localStorage` 에만 저장되고 서버로 전송되지 않습니다.
+- iOS 사파리는 설치 프롬프트가 없어 **공유 → 홈 화면에 추가** 안내로 대신합니다.
+
+## 설치 — APK
 
 1. 아래 릴리스에서 `mbti-test.apk`를 내려받습니다.
 2. 안드로이드 설정에서 "출처를 알 수 없는 앱 설치"를 허용한 뒤 APK를 엽니다.
@@ -57,6 +70,21 @@
 - **뒤로가기**: 결과 → 시작 화면, 문항 → 이전 문항으로 이동하고, 더 되돌릴 곳이 없을 때만 앱이 닫힙니다.
 - **권한 없음**: 인터넷을 포함해 어떤 권한도 요청하지 않습니다.
 
+## PWA(웹) 동작
+
+- **구성**: `docs/` 를 GitHub Pages(`main` 브랜치 `/docs`)로 그대로 서비스합니다. 빌드 과정 없이 정적 파일만 올라갑니다.
+- **manifest**: `docs/manifest.webmanifest` — `name` "MBTI 정밀 테스트", `short_name` "MBTI 테스트", `start_url`·`scope` `./`,
+  `display` standalone, `theme_color` `#10132b`, `background_color` `#0d1026`, 아이콘 192(any)·512(any maskable).
+- **Service Worker**: `docs/sw.js` — 설치 시 앱 셸 10개 파일을 미리 캐시, 활성화 시 이전 캐시 삭제.
+  화면 이동은 네트워크 우선(실패 시 캐시된 `index.html`), 정적 파일은 캐시 우선 + 백그라운드 갱신.
+- **설치 안내**: `docs/pwa.js` — 크롬이 `beforeinstallprompt` 를 보내면 시작 화면에 "홈 화면에 앱으로 설치" 카드를 띄우고,
+  `display-mode: standalone` 이면 숨깁니다. 닫으면 14일간 다시 띄우지 않습니다.
+  iOS 사파리는 "공유 → 홈 화면에 추가" 안내로 대체합니다.
+- **앱 본체 공유**: `app.js`·`mbti-data.js`·`mbti-engine.js`·`style.css` 는 `app/src/main/assets/` 와 **바이트 단위로 동일**합니다
+  (`tests/pwa.test.js` 가 검사). 웹 전용 동작만 `docs/pwa.js`·`docs/sw.js` 에 따로 두었습니다.
+- **업데이트**: 파일을 고칠 때는 `app/src/main/assets/` 를 먼저 고친 뒤 `docs/` 로 복사하고, `sw.js` 의 `VERSION` 을 올리면
+  다음 방문에서 새 캐시로 교체됩니다.
+
 ## 빌드
 
 ```bash
@@ -72,12 +100,17 @@
 | --- | --- | --- | --- |
 | 채점 엔진 | `tests/engine.test.js` | 56문항 구조(정·역 50:50, 8기능 균형), 결정적 채점, 유형 판정, 경계선·판별 문항, 16프로필 완전성 | **29 통과** |
 | 화면 동작 | `tests/ui.test.js` (jsdom) | 시작 → 56문항 → 판별 → 결과, 이전 문항, 뒤로가기, localStorage 이어하기, 이전 결과 보기, 다시 하기 | **23 통과** |
+| PWA 정적 검증 | `tests/pwa.test.js` | manifest 필드·아이콘 실물 크기(PNG IHDR), sw 프리캐시 목록과 실파일 일치, index.html 연결, 앱 에셋 동기화 | **25 통과** |
+| PWA 설치 안내 | `tests/pwa-ui.test.js` (jsdom) | 버전 배지 `v1.0.0 PWA`, beforeinstallprompt → 배너 표시, 설치 버튼 → `prompt()`, standalone 시 숨김, 닫기 후 재표시 안 함 | **8 통과** |
 | 안드로이드 | `app/src/test/.../MainActivityLaunchTest.kt` (Robolectric) | API 24·34 실행, versionName 1.0.0, `LOAD_NO_CACHE`, 권한 없음, 뒤로가기 | **7 통과** |
 | 정적 검사 | `./gradlew lintDebug` | | **오류 0** (경고 1: WebViewApiAvailability) |
 
 ```bash
-npm install      # jsdom
-npm test         # 엔진 + 화면 테스트
+npm install          # jsdom
+npm test             # 엔진 + 화면 + PWA 검증 (85개: 29 + 23 + 25 + 8)
+npm run test:app     # APK 에셋 대상 엔진·화면 테스트 (52)
+npm run test:docs    # docs/ 사본 대상 같은 엔진·화면 테스트 (52)
+npm run test:pwa     # manifest·SW·아이콘·설치 안내 (33)
 ```
 
 ## 구조
@@ -91,7 +124,15 @@ app/src/main/assets/        # 화면과 로직 (앱에 그대로 들어감)
   mbti-data.js              # 56문항 · 12판별문항 · 16유형 프로필
 app/src/main/java/.../MainActivity.kt   # WebView 셸
 app/src/test/java/.../MainActivityLaunchTest.kt
-tests/                      # Node 테스트
+docs/                       # PWA (GitHub Pages 로 서비스)
+  index.html                # 앱 셸 + manifest/테마/설치 배너
+  app.js · mbti-*.js · style.css   # app/src/main/assets/ 와 동일
+  pwa.js                    # Service Worker 등록, 설치 프롬프트, 버전 배지
+  sw.js                     # 오프라인 캐시
+  manifest.webmanifest
+  icons/                    # icon-192 · icon-512 · apple-touch-icon
+tests/                      # Node 테스트 (engine · ui · pwa · pwa-ui)
+tools/make-icons.py         # PWA 아이콘 생성 스크립트 (Pillow)
 apk/mbti-test.apk           # 배포용 APK
 ```
 

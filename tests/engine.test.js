@@ -6,8 +6,13 @@
 
 var path = require('path');
 var assert = require('assert');
-var DATA = require(path.join(__dirname, '..', 'app', 'src', 'main', 'assets', 'mbti-data.js'));
-var E = require(path.join(__dirname, '..', 'app', 'src', 'main', 'assets', 'mbti-engine.js'));
+// 기본은 안드로이드 앱 에셋. MBTI_ASSETS=docs 처럼 다른 사본을 지정해 같은 테스트를 돌릴 수 있다.
+var ASSETS = process.env.MBTI_ASSETS
+  ? path.resolve(__dirname, '..', process.env.MBTI_ASSETS)
+  : path.join(__dirname, '..', 'app', 'src', 'main', 'assets');
+console.log('asset dir: ' + ASSETS);
+var DATA = require(path.join(ASSETS, 'mbti-data.js'));
+var E = require(path.join(ASSETS, 'mbti-engine.js'));
 
 var passed = 0;
 var failed = 0;

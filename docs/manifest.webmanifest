@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "MBTI 정밀 테스트",
+  "short_name": "MBTI 테스트",
+  "description": "56문항으로 4개 축과 8개 인지기능을 함께 보는 MBTI 정밀 테스트. 응답은 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#0d1026",
+  "theme_color": "#10132b",
+  "categories": ["lifestyle", "health", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

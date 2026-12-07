@@ -2,11 +2,14 @@
   "name": "mbti-test",
   "version": "1.0.0",
   "private": true,
-  "description": "MBTI 정밀 테스트 - 안드로이드 앱(WebView) + 순수 JS 채점 엔진",
+  "description": "MBTI 정밀 테스트 - 안드로이드 앱(WebView) + PWA(웹) + 순수 JS 채점 엔진",
   "scripts": {
-    "test": "node tests/engine.test.js && node tests/ui.test.js",
-    "test:engine": "node tests/engine.test.js",
-    "test:ui": "node tests/ui.test.js"
+    "test": "node tests/engine.test.js && node tests/ui.test.js && node tests/pwa.test.js && node tests/pwa-ui.test.js",
+    "test:app": "node tests/engine.test.js && node tests/ui.test.js",
+    "test:docs": "MBTI_ASSETS=docs node tests/engine.test.js && MBTI_ASSETS=docs node tests/ui.test.js",
+    "test:pwa": "node tests/pwa.test.js && node tests/pwa-ui.test.js",
+    "test:engine": "MBTI_ASSETS=${MBTI_ASSETS:-app/src/main/assets} node tests/engine.test.js",
+    "test:ui": "MBTI_ASSETS=${MBTI_ASSETS:-app/src/main/assets} node tests/ui.test.js"
   },
   "devDependencies": {
     "jsdom": "^29.1.1"
